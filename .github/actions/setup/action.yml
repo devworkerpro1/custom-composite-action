@@ -1,5 +1,10 @@
 name: 'Custom Environment Setup'
 description: 'Sets up environemtn and generates a custom build ID'
+author: 'Dev'
+
+branding:
+  icon: 'cloud'
+  color: 'blue'
 
 inputs:
   environment-name:
