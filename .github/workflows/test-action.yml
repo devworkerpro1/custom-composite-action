@@ -14,7 +14,7 @@ jobs:
 
       - name: Run Custom Setup Action
         id: setup
-        uses: ./.github/actions/setup
+        uses: ./
         with:
           environment-name: 'production'
 
