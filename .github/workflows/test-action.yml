@@ -1,0 +1,23 @@
+name: Test Custom Action
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Custom Setup Action
+        id: setup
+        uses: ./.github/actions/setup
+        with:
+          environment-name: 'production'
+
+      - name: Use the Output
+        run: |
+          echo "The workflow received the build ID: ${{ steps.setup.outputs.build-id }}"
