@@ -1,0 +1,31 @@
+name: 'Custom Environment Setup'
+description: 'Sets up environemtn and generates a custom build ID'
+
+inputs:
+  environment-name:
+    description: 'The name of the environment (for example: staging, production)'
+    required: true
+    default: 'staging'
+
+outputs:
+  build-id:
+    description: 'The generated build ID for this run'
+    value: ${{ steps.generate-id.outputs.build_id }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Print Environment Info
+      shell: bash
+      run: |
+        echo "Setting up environment: ${{ inputs.environment-name }}"
+        echo "Runner OS: $RUNNER_OS"
+
+    - name: Generate Build ID
+      id: generate-id
+      shell: bash
+      run: |
+        # Generate a random ID and set it as output
+        RANDOM_ID="build-$(date +%s)-$RANDOM"
+        echo "Generated Build ID: $RANDOM_ID"
+        echo "build_id=$RANDOM_ID" >> $GITHUB_OUTPUT
